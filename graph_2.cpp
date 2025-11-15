@@ -6,6 +6,20 @@ void createAdjacencyMatrix();
 void createAdjacencyList();
 
 int main(){
+    int choice;
+    cout << "Choose graph representation:\n";
+    cout << "1. Adjacency Matrix\n";
+    cout << "2. Adjacency List\n";
+    cout << "Enter your choice (1 or 2): ";
+    cin >> choice;
+
+    if (choice == 1) {
+        createAdjacencyMatrix();
+    } else if (choice == 2) {
+        createAdjacencyList();
+    } else {
+        cout << "Invalid choice!" << endl;
+    }
 
 return 0;
 }
