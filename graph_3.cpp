@@ -60,3 +60,78 @@ void createAdjacencyMatrix() {
     }
     
 }
+
+void createAdjacencyList() {
+    int v, e;
+    cout << "Enter number of vertices: ";
+    cin >> v;
+    cout << "Enter number of edges: ";
+    cin >> e;
+
+    struct Node {
+        int vertex;
+        Node* next;
+    };
+
+    vector<Node*> adjList(v, nullptr);
+
+    cout << "Enter edges (u v) where u and v are vertex indices:\n";
+    cout << "(Note: Self-loops are allowed, e.g., 2 2)\n";
+    
+    for (int i = 0; i < e; i++) {
+        int u, w;
+        cin >> u >> w;
+        
+        // Validate vertex indices
+        if (u < 0 || u >= v || w < 0 || w >= v) {
+            cout << "Invalid edge (" << u << " " << w << "). Vertices must be between 0 and " << v-1 << ".\n";
+            i--;  // Don't count this as a valid edge
+            continue;
+        }
+        
+        // Handle self-loop
+        if (u == w) {
+            cout << "Self-loop detected at vertex " << u << "\n";
+            Node* newNode = new Node();
+            newNode->vertex = u;
+            newNode->next = adjList[u];
+            adjList[u] = newNode;
+        } else {
+            // Regular edge (undirected)
+            Node* newNode = new Node();
+            newNode->vertex = w;
+            newNode->next = adjList[u];
+            adjList[u] = newNode;
+
+            newNode = new Node();
+            newNode->vertex = u;
+            newNode->next = adjList[w];
+            adjList[w] = newNode;
+        }
+    }
+
+    cout << "\nAdjacency List:\n";
+    for (int i = 0; i < v; i++) {
+        cout << i << ": ";
+        Node* temp = adjList[i];
+        while (temp) {
+            cout << temp->vertex << " -> ";
+            temp = temp->next;
+        }
+        cout << "nullptr" << endl;
+    }
+    
+    // Clean up dynamically allocated memory
+    cout << "\nCleaning up memory...\n";
+    for (int i = 0; i < v; i++) {
+        Node* current = adjList[i];
+        while (current) {
+            Node* toDelete = current;
+            current = current->next;
+            delete toDelete;
+        }
+        adjList[i] = nullptr; 
+    }
+    cout << "Memory cleaned up successfully.\n";
+}
+
