@@ -36,3 +36,47 @@ void createAdjacencyMatrix() {
         cout << endl;
     }
 }
+
+void createAdjacencyList() {
+    int v, e;
+    cout << "Enter number of vertices: ";
+    cin >> v;
+    cout << "Enter number of edges: ";
+    cin >> e;
+
+    struct Node {
+        int vertex;
+        Node* next;
+    };
+
+    Node* adjList[v];
+    for (int i = 0; i < v; i++)
+        adjList[i] = nullptr;
+
+    cout << "Enter edges (u v) where u and v are vertex indices:\n";
+    for (int i = 0; i < e; i++) {
+        int u, v;
+        cin >> u >> v;
+
+        Node* newNode = new Node();
+        newNode->vertex = v;
+        newNode->next = adjList[u];
+        adjList[u] = newNode;
+
+        newNode = new Node();
+        newNode->vertex = u;
+        newNode->next = adjList[v];
+        adjList[v] = newNode; // For undirected graph
+    }
+
+    cout << "Adjacency List:\n";
+    for (int i = 0; i < v; i++) {
+        cout << i << ": ";
+        Node* temp = adjList[i];
+        while (temp) {
+            cout << temp->vertex << " -> ";
+            temp = temp->next;
+        }
+        cout << "nullptr" << endl;
+    }  
+}
